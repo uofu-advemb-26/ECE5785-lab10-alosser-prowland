@@ -10,7 +10,12 @@
     shallow = true
     branch = V11.1.0
     ignore = dirty
-[submodule "unity"]
+[submodule "lib/unity"]
 	path = lib/unity
-	url = git@github.com:ThrowTheSwitch/Unity.git
+	url = https://github.com/ThrowTheSwitch/Unity.git
+    ignore = dirty
+[submodule "lib/pico-extras"]
+	path = lib/pico-extras
+	url = https://github.com/raspberrypi/pico-extras.git
+    shallow = true
     ignore = dirty
