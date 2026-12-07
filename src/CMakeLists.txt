@@ -41,3 +41,16 @@ add_custom_target(openocd_flash
           -c "program \"$<TARGET_FILE:hello_freertos>\" verify reset exit"
   DEPENDS hello_freertos
   VERBATIM)
+
+# Lab 10 scenario 1: blink an external LED with sleep_ms
+add_executable(blink_sleep blink_sleep.c)
+pico_enable_stdio_uart(blink_sleep 1)
+pico_enable_stdio_usb(blink_sleep 0)
+target_link_libraries(blink_sleep PRIVATE pico_stdlib)
+pico_add_extra_outputs(blink_sleep)
+add_custom_target(openocd_blink_sleep
+  COMMAND ${OPENOCD} ${OPENOCD_SEARCH} -f interface/cmsis-dap.cfg -f target/rp2040.cfg
+          -c "adapter speed 5000"
+          -c "program \"$<TARGET_FILE:blink_sleep>\" verify reset exit"
+  DEPENDS blink_sleep
+  VERBATIM)
